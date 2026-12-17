@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排序演算法闖關練習</title>
+<style>
+:root{--ink:#243247;--muted:#65748b;--line:#dce4ee;--blue:#2563eb;--pink:#db2777;--bg:#f4f7fb;--good:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px 16px 48px}.hero{background:linear-gradient(130deg,#243b70,#3867a8);color:white;border-radius:22px;padding:24px 22px;margin-bottom:18px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px)}.hero p{margin:0;opacity:.92;line-height:1.7}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #22334a0a}
+h2{font-size:21px;margin:0 0 12px}.sub{color:var(--muted);line-height:1.7;margin:0 0 16px}
+.identity,.teacher-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-weight:700;margin-bottom:6px}.field input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:18px}
+.teacher-inputs{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.teacher-inputs input{text-align:center;font-weight:700}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#f8fafc;padding:10px 15px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--ink)}.tab.active{background:#243b70;color:#fff;border-color:#243b70}
+.algorithm{display:none}.algorithm.active{display:block}
+.round{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.round h3{margin:0 0 10px;font-size:16px}
+.data-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row-label{width:100px;color:var(--muted);font-size:14px;font-weight:700}
+.numbers{display:grid;grid-template-columns:repeat(5,54px);gap:7px}.cell{display:flex;flex-direction:column;align-items:center;gap:4px}.position{font-size:11px;color:#64748b;font-weight:700;white-space:nowrap}.num{width:72px;height:48px;border:1px solid #cbd5e1;border-radius:9px;text-align:center;font-size:20px;font-weight:700;color:var(--pink);background:#fff;padding:2px}
+.initial .num{color:var(--ink);background:#f8fafc}.answer-grid input.num{color:#2563eb;font-weight:800;caret-color:#2563eb}.answer-grid input.num::placeholder{color:#94a3b8;font-weight:400;opacity:1}
+.answer-grid input.num.sorted-cell{background:#FFF1B8;border-color:#E7CF72}
+.answer-grid input.num.unsorted-cell{background:#FFFFFF;border-color:#CBD5E1}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 12px;font-size:13px;color:#526176}
+.legend-item{display:flex;align-items:center;gap:6px}
+.legend-swatch{width:18px;height:18px;border:1px solid #CBD5E1;border-radius:4px;display:inline-block}
+.legend-swatch.sorted{background:#FFF1B8;border-color:#E7CF72}
+.legend-swatch.unsorted{background:#FFFFFF}
+.answer-grid{display:grid;grid-template-columns:repeat(5,76px);gap:7px;margin:10px 0}
+.gear-link{float:right;margin-top:-5px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#ffffff24;color:#fff;text-decoration:none;font-size:25px;border:1px solid #ffffff66}.gear-link:hover{background:#ffffff44}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:11px;padding:12px 18px;background:var(--blue);color:white;font-size:16px;font-weight:700;cursor:pointer}.btn.secondary{background:#e8eef7;color:#243247}.btn:disabled{opacity:.55;cursor:not-allowed}
+.feedback{margin-top:9px;padding:10px 12px;border-radius:10px;line-height:1.6;display:none}.feedback.good{display:block;background:#ecfdf3;color:var(--good)}.feedback.bad{display:block;background:#fff1f2;color:var(--bad)}
+.scorebar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.score{font-size:22px;font-weight:800;color:#1d4ed8}.small{font-size:13px;color:var(--muted)}#submitStatus{font-weight:700;margin-left:4px}
+@media(max-width:560px){.identity{grid-template-columns:1fr}.teacher-inputs{grid-template-columns:repeat(5,minmax(0,1fr))}.row-label{width:100%}.numbers{grid-template-columns:repeat(5,minmax(42px,1fr));width:100%}.num{width:100%;height:50px}.answer-grid{grid-template-columns:repeat(5,minmax(42px,1fr));width:100%}.card{padding:15px}}
+</style></head>
+<body><div class="wrap">
+<header class="hero"><h1>🔢 排序演算法闖關練習</h1><p>依照老師指定的五個數字，挑戰插入排序、選擇排序與氣泡排序！每個格子都有位置編號，幫助你掌握資料所在的位置。</p><a class="gear-link" href="admin.html" title="教師出題設定" aria-label="教師出題設定">⚙</a></header>
+
+
+
+
+<section class="card"><h2>👩‍🎓 學生資料</h2><p class="sub">請輸入三位數班級與座號。完成三種排序法後，作答成績會送到老師的 Google 試算表。</p>
+<div class="identity"><div class="field"><label for="classNo">班級（例如 701）</label><input id="classNo" inputmode="numeric" maxlength="3" placeholder="701"></div><div class="field"><label for="seatNo">座號（例如 05）</label><input id="seatNo" inputmode="numeric" maxlength="2" placeholder="05"></div></div></section>
+
+<section class="card"><h2>📘 作答說明</h2><p class="sub">每種排序法使用相同的五個原始數字。請依照排序規則，填入第 1～4 輪結束後，各位置的數字。欄位上方的「位置[1]～位置[5]」代表資料所在的索引位置。</p>
+<div class="tabs"><button class="tab active" data-tab="insertion">插入排序法</button><button class="tab" data-tab="selection">選擇排序法</button><button class="tab" data-tab="bubble">氣泡排序法</button></div></section>
+<div id="insertion" class="algorithm active"></div><div id="selection" class="algorithm"></div><div id="bubble" class="algorithm"></div>
+
+<section class="card"><h2>🏁 作答總結</h2><div class="scorebar"><span>目前得分：</span><span class="score" id="score">0 / 12</span><span class="small">每輪完全正確得 1 分</span></div>
+<div class="actions"><button class="btn" id="submitBtn">送出成績給老師</button><button class="btn secondary" id="resetBtn">重新作答</button></div><p id="submitStatus" aria-live="polite"></p><p class="small">提醒：請先確認班級、座號正確。教師需先完成 Apps Script 部署，成績才能寫入試算表。</p></section>
+</div>
+<script>
+const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwbI0GsxBYl_WorPH8vTSwYrxD7jJ3gUVj18XQYZk3bwYuNQXzIj4gh4MxyvzuBk6RjSA/exec";
+const DEFAULT_DATA=[9,7,2,5,4];
+let ORIGINAL=[...DEFAULT_DATA], tasks={};
+const params=new URLSearchParams(location.search);
+try{
+ const incoming=JSON.parse(decodeURIComponent(params.get('data')||'null'));
+ if(Array.isArray(incoming)&&incoming.length===5&&incoming.every(v=>Number.isInteger(v))) ORIGINAL=incoming;
+}catch(e){}
+const state={insertion:Array(4).fill(false),selection:Array(4).fill(false),bubble:Array(4).fill(false)};
+const titles={insertion:'插入排序法',selection:'選擇排序法',bubble:'氣泡排序法'};
+function makeTraces(input){
+ const insertion=[], selection=[], bubble=[];
+ // 插入排序：每輪將下一個值插入左側已排序區
+ let a=[...input];
+ for(let i=1;i<a.length;i++){let key=a[i],j=i-1;while(j>=0&&a[j]>key){a[j+1]=a[j];j--;}a[j+1]=key;insertion.push([...a]);}
+ // 選擇排序：每輪找未排序區最小值，與區首交換
+ a=[...input];
+ for(let i=0;i<a.length-1;i++){let min=i;for(let j=i+1;j<a.length;j++)if(a[j]<a[min])min=j;[a[i],a[min]]=[a[min],a[i]];selection.push([...a]);}
+ // 氣泡排序：每輪由左至右比較相鄰值
+ a=[...input];
+ for(let i=0;i<a.length-1;i++){for(let j=0;j<a.length-1-i;j++)if(a[j]>a[j+1])[a[j],a[j+1]]=[a[j+1],a[j]];bubble.push([...a]);}
+ return {insertion,selection,bubble};
+}
+function resetStates(){Object.keys(state).forEach(k=>state[k]=Array(4).fill(false));updateScore();}
+function cells(values,initial=false){return `<div class="numbers ${initial?'initial':''}">${values.map((v,i)=>`<div class="cell"><span class="position">位置[${i+1}]</span><span class="num">${v}</span></div>`).join('')}</div>`;}
+function buildTasks(){tasks=makeTraces(ORIGINAL);Object.keys(tasks).forEach(renderTask);}
+function renderTask(key){
+ const root=document.getElementById(key),desc={
+ insertion:'將新數字逐一插入左側已排序的部分，放到正確位置。',
+ selection:'每一輪從尚未排序的數字中找出最小值，與未排序區第一個位置交換。',
+ bubble:'由左至右比較相鄰兩個數字；若左邊較大就交換，較大的數字逐步往右移。'
+ }[key];
+ root.innerHTML=`<section class="card"><h2>${titles[key]}</h2><p class="sub">${desc}</p><div class="data-row"><span class="row-label">原始資料</span>${cells(ORIGINAL,true)}</div>
+ <div class="legend"><span class="legend-item"><i class="legend-swatch sorted"></i>已排序的序列</span><span class="legend-item"><i class="legend-swatch unsorted"></i>尚未排序的序列</span></div>
+ ${tasks[key].map((_,i)=>`<div class="round"><h3>第 ${i+1} 輪結果</h3><div class="answer-grid">${Array.from({length:5},(_,j)=>{const sorted=key==='bubble'?j>=5-(i+1):j<=i;return `<div class="cell"><span class="position">位置[${j+1}]</span><input class="num ${sorted?'sorted-cell':'unsorted-cell'}" type="number" step="1" inputmode="numeric" aria-label="${titles[key]}第${i+1}輪位置${j+1}" id="${key}-${i}-${j}" placeholder="填入"></div>`}).join('')}</div><button class="btn secondary" onclick="checkRound('${key}',${i})">檢查本輪</button><div class="feedback" id="${key}-feedback-${i}" aria-live="polite"></div></div>`).join('')}</section>`;
+}
+function readRound(key,i){return Array.from({length:5},(_,j)=>document.getElementById(`${key}-${i}-${j}`).value.trim());}
+function checkRound(key,i){
+ const vals=readRound(key,i),expected=tasks[key][i],complete=vals.every(v=>v!==''),correct=complete&&vals.every((v,j)=>Number(v)===expected[j]);
+ state[key][i]=!!correct;const box=document.getElementById(`${key}-feedback-${i}`);
+ if(correct){box.className='feedback good';box.innerHTML='<b>答對了！</b> 這一輪的五個位置都正確。請想想這一輪演算法進行了什麼操作。';}
+ else{box.className='feedback bad';box.innerHTML=`<b>${complete?'再想一想！':'請先填完五個位置。'}</b><br>本輪正確結果：<b>${expected.join('、')}</b><br>請觀察每個數字在位置[1]～位置[5]的變化，再試一次。`;}
+ updateScore();
+}
+function updateScore(){let n=Object.values(state).flat().filter(Boolean).length;document.getElementById('score').textContent=`${n} / 12`;}
+function getResponses(){const out={};Object.keys(tasks).forEach(k=>out[k]=tasks[k].map((_,i)=>readRound(k,i).map(v=>v===''?null:Number(v))));return out;}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.algorithm').forEach(el=>el.classList.toggle('active',el.id===btn.dataset.tab));}));
+document.getElementById('resetBtn').addEventListener('click',()=>{if(!confirm('確定清除所有答案並重新作答？'))return;buildTasks();resetStates();document.getElementById('submitStatus').textContent='';});
+buildTasks();
+</script></body></html>
