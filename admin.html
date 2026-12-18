@@ -3,13 +3,13 @@
 <title>教師出題設定｜排序演算法</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#243247;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
-.wrap{max-width:760px;margin:auto;padding:24px 16px}.hero{background:linear-gradient(130deg,#243b70,#3867a8);color:#fff;padding:24px;border-radius:20px}.hero h1{margin:0 0 8px}.card{background:#fff;border:1px solid #dce4ee;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #22334a0a}
+.wrap{max-width:760px;margin:auto;padding:24px 16px}.hero{position:relative;background:linear-gradient(130deg,#243b70,#3867a8);color:#fff;padding:24px 180px 24px 24px;border-radius:20px}.brand-logo{position:absolute;top:14px;right:16px;width:145px;height:auto;max-height:62px;object-fit:contain;background:transparent;border-radius:0;padding:0;box-shadow:none}.hero h1{margin:0 0 8px}.card{background:#fff;border:1px solid #dce4ee;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #22334a0a}
 .sub{color:#65748b;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.field label{display:block;font-weight:700;margin-bottom:7px}.field input{width:100%;padding:14px 8px;text-align:center;font-size:22px;font-weight:700;border:1px solid #cbd5e1;border-radius:11px}
 .btn{border:0;border-radius:11px;padding:12px 18px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;cursor:pointer}.btn.secondary{background:#e8eef7;color:#243247}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.feedback{display:none;margin-top:12px;padding:12px;border-radius:10px;line-height:1.6;word-break:break-all}.good{display:block;background:#ecfdf3;color:#15803d}.bad{display:block;background:#fff1f2;color:#b91c1c}.hidden{display:none!important}.small{font-size:13px;color:#65748b}a{color:#2563eb}
 #login{max-width:440px;margin:40px auto}#password{width:100%;padding:14px;border:1px solid #cbd5e1;border-radius:10px;font-size:18px;margin:8px 0 14px}
-@media(max-width:540px){.grid{gap:6px}.field input{font-size:19px;padding:12px 2px}.card{padding:15px}}
+@media(max-width:540px){.hero{padding:86px 16px 22px}.brand-logo{top:12px;right:16px;width:118px;max-height:54px}.grid{gap:6px}.field input{font-size:19px;padding:12px 2px}.card{padding:15px}}
 </style></head><body><main class="wrap">
-<header class="hero"><h1>⚙ 教師出題設定</h1><p>設定五個數字，產生專屬的學生練習連結。</p></header>
+<header class="hero"><img class="brand-logo" src="Qbi教學頻道Logo_小狐狸.webp" alt="Qbi教學頻道 Logo"><h1>⚙ 教師出題設定</h1><p>設定五個數字，產生專屬的學生練習連結。</p></header>
 <section class="card" id="login"><h2>教師密碼驗證</h2><p class="sub">請輸入教師密碼，進入出題設定頁面。</p><input id="password" type="password" placeholder="請輸入教師密碼" autocomplete="current-password"><button class="btn" id="loginBtn">登入</button><div id="loginFeedback" class="feedback" aria-live="polite"></div></section>
 <section class="card hidden" id="adminPanel"><h2>設定本次練習題目</h2><p class="sub">請輸入五個整數。按「產生學生練習連結」後，學生將只能進入作答頁面，無法直接看到教師設定欄位。</p>
 <div class="grid" id="numbers"></div><div class="actions"><button class="btn" id="generate">產生學生練習連結</button><button class="btn secondary" id="reset">恢復預設數字</button><a class="btn secondary" href="index.html" style="text-decoration:none">開啟學生頁面</a></div>
